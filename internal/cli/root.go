@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/grzegorzholak/sshpick/internal/configpath"
-	"github.com/grzegorzholak/sshpick/internal/launcher"
-	"github.com/grzegorzholak/sshpick/internal/output"
-	"github.com/grzegorzholak/sshpick/internal/selector"
-	"github.com/grzegorzholak/sshpick/internal/sshconfig"
+	"github.com/holi87/sshpicker/internal/configpath"
+	"github.com/holi87/sshpicker/internal/launcher"
+	"github.com/holi87/sshpicker/internal/output"
+	"github.com/holi87/sshpicker/internal/selector"
+	"github.com/holi87/sshpicker/internal/sshconfig"
 	"github.com/spf13/cobra"
 )
 

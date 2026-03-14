@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/grzegorzholak/sshpick/internal/filter"
-	"github.com/grzegorzholak/sshpick/internal/model"
+	"github.com/holi87/sshpicker/internal/filter"
+	"github.com/holi87/sshpicker/internal/model"
 )
 
 type Parser struct{}

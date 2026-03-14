@@ -3,7 +3,7 @@ package filter
 import (
 	"strings"
 
-	"github.com/grzegorzholak/sshpick/internal/model"
+	"github.com/holi87/sshpicker/internal/model"
 )
 
 func HasPattern(alias string) bool {

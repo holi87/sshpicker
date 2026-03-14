@@ -7,7 +7,7 @@ import (
 	"io"
 	"os/exec"
 
-	"github.com/grzegorzholak/sshpick/internal/model"
+	"github.com/holi87/sshpicker/internal/model"
 )
 
 type options struct {

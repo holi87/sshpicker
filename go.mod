@@ -1,4 +1,4 @@
-module github.com/grzegorzholak/sshpick
+module github.com/holi87/sshpicker
 
 go 1.26
 

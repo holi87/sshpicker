@@ -5,7 +5,7 @@ import (
 	"io"
 	"text/tabwriter"
 
-	"github.com/grzegorzholak/sshpick/internal/model"
+	"github.com/holi87/sshpicker/internal/model"
 )
 
 type Printer struct{}

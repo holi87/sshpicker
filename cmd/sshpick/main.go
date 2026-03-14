@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/grzegorzholak/sshpick/internal/cli"
+	"github.com/holi87/sshpicker/internal/cli"
 )
 
 func main() {

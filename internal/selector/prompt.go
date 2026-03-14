@@ -5,8 +5,8 @@ import (
 	"io"
 	"strings"
 
-	"github.com/grzegorzholak/sshpick/internal/filter"
-	"github.com/grzegorzholak/sshpick/internal/model"
+	"github.com/holi87/sshpicker/internal/filter"
+	"github.com/holi87/sshpicker/internal/model"
 	"github.com/manifoldco/promptui"
 )
 

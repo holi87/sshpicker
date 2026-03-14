@@ -6,7 +6,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/grzegorzholak/sshpick/internal/model"
+	"github.com/holi87/sshpicker/internal/model"
 )
 
 func TestAppRunPrintOnlyWritesParsedHosts(t *testing.T) {
