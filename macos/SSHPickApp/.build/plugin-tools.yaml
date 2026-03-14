@@ -1,0 +1,66 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "SSHPickApp-arm64-apple-macosx26.0-release.exe": ["<SSHPickApp-arm64-apple-macosx26.0-release.exe>"]
+  "SSHPickApp-arm64-apple-macosx26.0-release.module": ["<SSHPickApp-arm64-apple-macosx26.0-release.module>"]
+  "main": ["<SSHPickApp-arm64-apple-macosx26.0-release.exe>","<SSHPickApp-arm64-apple-macosx26.0-release.module>"]
+  "test": ["<SSHPickApp-arm64-apple-macosx26.0-release.exe>","<SSHPickApp-arm64-apple-macosx26.0-release.module>"]
+default: "main"
+nodes:
+  "/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/CLIClient.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/ContentView.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/HostListViewModel.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/SSHPickApp.swift"]
+    outputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/sources"]
+    description: "Write auxiliary file /Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/sources"
+
+  "/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/CLIClient.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/ContentView.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/HostListViewModel.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/SSHPickApp.swift.o"]
+    outputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.product/Objects.LinkFileList"
+
+  "/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
+    outputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt"
+
+  "<SSHPickApp-arm64-apple-macosx26.0-release.exe>":
+    tool: phony
+    inputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp"]
+    outputs: ["<SSHPickApp-arm64-apple-macosx26.0-release.exe>"]
+
+  "<SSHPickApp-arm64-apple-macosx26.0-release.module>":
+    tool: phony
+    inputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/CLIClient.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/ContentView.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/HostListViewModel.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/SSHPickApp.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/Modules/SSHPickApp.swiftmodule"]
+    outputs: ["<SSHPickApp-arm64-apple-macosx26.0-release.module>"]
+
+  "C.SSHPickApp-arm64-apple-macosx26.0-release.exe":
+    tool: shell
+    inputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/CLIClient.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/ContentView.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/HostListViewModel.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/SSHPickApp.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.product/Objects.LinkFileList"]
+    outputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp"]
+    description: "Linking ./.build/arm64-apple-macosx/release/SSHPickApp"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release","-o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp","-module-name","SSHPickApp","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-dead_strip","-Xlinker","-alias","-Xlinker","_SSHPickApp_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx13.0","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g"]
+
+  "C.SSHPickApp-arm64-apple-macosx26.0-release.module":
+    tool: shell
+    inputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/CLIClient.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/ContentView.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/HostListViewModel.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/SSHPickApp.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/swift-version--1AB21518FC5DEDBE.txt","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/sources"]
+    outputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/CLIClient.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/ContentView.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/HostListViewModel.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/SSHPickApp.swift.o","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/Modules/SSHPickApp.swiftmodule"]
+    description: "Compiling Swift Module 'SSHPickApp' (4 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","SSHPickApp","-emit-dependencies","-emit-module","-emit-module-path","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/Modules/SSHPickApp.swiftmodule","-output-file-map","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/output-file-map.json","-whole-module-optimization","-num-threads","11","-c","@/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/SSHPickApp.build/sources","-I","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/Modules","-target","arm64-apple-macosx13.0","-whole-module-optimization","-num-threads","11","-serialize-diagnostics","-O","-j11","-DSWIFT_PACKAGE","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/.build/arm64-apple-macosx/release/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","SSHPickApp_main","-swift-version","6","-I","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-L","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-plugin-path","/Library/Developer/CommandLineTools/usr/lib/swift/host/plugins/testing","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","sshpickapp"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Sources/SSHPickApp/","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Package.swift","/Users/grzegorzholak/Desktop/codex/sshpick/macos/SSHPickApp/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

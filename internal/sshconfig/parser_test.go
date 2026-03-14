@@ -1,6 +1,7 @@
 package sshconfig
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -111,6 +112,81 @@ func TestParseFileHandlesMissingOptionalFields(t *testing.T) {
 	}
 	if host.User != "" || host.Port != "" || host.IdentityFile != "" || host.ProxyJump != "" {
 		t.Fatalf("expected empty optional fields, got %#v", host)
+	}
+}
+
+func TestParseFileResolvesRelativeIncludePaths(t *testing.T) {
+	t.Parallel()
+
+	parser := NewParser()
+	path := filepath.Join("..", "..", "testdata", "sshconfig", "include-relative", "config")
+	hosts, err := parser.ParseFile(path)
+	if err != nil {
+		t.Fatalf("ParseFile(%q) error = %v", path, err)
+	}
+
+	if len(hosts) != 2 {
+		t.Fatalf("len(hosts) = %d, want 2", len(hosts))
+	}
+	if hosts[0].Alias != "bastion" || hosts[1].Alias != "app" {
+		t.Fatalf("aliases = [%s %s], want [bastion app]", hosts[0].Alias, hosts[1].Alias)
+	}
+	if filepath.Base(hosts[0].SourcePath) != "shared.conf" {
+		t.Fatalf("SourcePath = %q, want included file path", hosts[0].SourcePath)
+	}
+}
+
+func TestParseFileResolvesAbsoluteIncludePaths(t *testing.T) {
+	t.Parallel()
+
+	tempDir := t.TempDir()
+	includePath := filepath.Join(tempDir, "included.conf")
+	configPath := filepath.Join(tempDir, "config")
+
+	if err := os.WriteFile(includePath, []byte("Host abs\n    HostName absolute.example.com\n"), 0o644); err != nil {
+		t.Fatalf("WriteFile(include) error = %v", err)
+	}
+	configContents := "Include " + includePath + "\n"
+	if err := os.WriteFile(configPath, []byte(configContents), 0o644); err != nil {
+		t.Fatalf("WriteFile(config) error = %v", err)
+	}
+
+	parser := NewParser()
+	hosts, err := parser.ParseFile(configPath)
+	if err != nil {
+		t.Fatalf("ParseFile(%q) error = %v", configPath, err)
+	}
+
+	if len(hosts) != 1 || hosts[0].Alias != "abs" {
+		t.Fatalf("hosts = %#v, want alias abs", hosts)
+	}
+}
+
+func TestParseFileDeduplicatesAliasesFromIncludedFiles(t *testing.T) {
+	t.Parallel()
+
+	parser := NewParser()
+	path := filepath.Join("..", "..", "testdata", "sshconfig", "duplicate-alias.conf")
+	hosts, err := parser.ParseFile(path)
+	if err != nil {
+		t.Fatalf("ParseFile(%q) error = %v", path, err)
+	}
+
+	if len(hosts) != 1 {
+		t.Fatalf("len(hosts) = %d, want 1", len(hosts))
+	}
+	if hosts[0].HostName != "from-include.example.com" {
+		t.Fatalf("HostName = %q, want from-include.example.com", hosts[0].HostName)
+	}
+}
+
+func TestParseFileReturnsErrorForMissingIncludedFile(t *testing.T) {
+	t.Parallel()
+
+	parser := NewParser()
+	path := filepath.Join("..", "..", "testdata", "sshconfig", "missing-include.conf")
+	if _, err := parser.ParseFile(path); err == nil {
+		t.Fatal("ParseFile() error = nil, want missing include error")
 	}
 }
 

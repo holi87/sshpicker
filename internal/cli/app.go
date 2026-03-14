@@ -20,8 +20,8 @@ type configResolver interface {
 	Resolve(override string) (string, error)
 }
 
-type hostParser interface {
-	ParseFile(path string) ([]model.Host, error)
+type hostLister interface {
+	List(configPath string) ([]model.Host, error)
 }
 
 type hostSelector interface {
@@ -36,30 +36,40 @@ type hostPrinter interface {
 	PrintHosts(writer io.Writer, hosts []model.Host) error
 }
 
+type recentRecorder interface {
+	RecordRecent(alias string) error
+}
+
 type App struct {
 	resolver configResolver
-	parser   hostParser
+	lister   hostLister
 	selector hostSelector
 	launcher hostLauncher
 	printer  hostPrinter
 	stdout   io.Writer
+	stderr   io.Writer
+	recents  recentRecorder
 }
 
 func NewApp(
 	resolver configResolver,
-	parser hostParser,
+	lister hostLister,
 	selector hostSelector,
 	launcher hostLauncher,
 	printer hostPrinter,
 	stdout io.Writer,
+	stderr io.Writer,
+	recents recentRecorder,
 ) App {
 	return App{
 		resolver: resolver,
-		parser:   parser,
+		lister:   lister,
 		selector: selector,
 		launcher: launcher,
 		printer:  printer,
 		stdout:   stdout,
+		stderr:   stderr,
+		recents:  recents,
 	}
 }
 
@@ -69,7 +79,7 @@ func (a App) Run(ctx context.Context, opts options) error {
 		return err
 	}
 
-	hosts, err := a.parser.ParseFile(configPath)
+	hosts, err := a.lister.List(configPath)
 	if err != nil {
 		return err
 	}
@@ -95,6 +105,8 @@ func (a App) Run(ctx context.Context, opts options) error {
 		return err
 	}
 
+	a.recordRecent(selected.Alias)
+
 	if err := a.launcher.Launch(ctx, selected.Alias); err != nil {
 		return fmt.Errorf("launch ssh %s: %w", selected.Alias, err)
 	}
@@ -109,4 +121,13 @@ func exitCode(err error) int {
 	}
 
 	return 1
+}
+
+func (a App) recordRecent(alias string) {
+	if a.recents == nil {
+		return
+	}
+	if err := a.recents.RecordRecent(alias); err != nil && a.stderr != nil {
+		_, _ = fmt.Fprintf(a.stderr, "warning: record recent host: %v\n", err)
+	}
 }

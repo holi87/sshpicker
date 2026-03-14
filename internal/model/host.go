@@ -1,11 +1,11 @@
 package model
 
 type Host struct {
-	Alias        string
-	HostName     string
-	User         string
-	Port         string
-	IdentityFile string
-	ProxyJump    string
-	SourcePath   string
+	Alias        string `json:"alias"`
+	HostName     string `json:"hostName"`
+	User         string `json:"user"`
+	Port         string `json:"port"`
+	IdentityFile string `json:"identityFile"`
+	ProxyJump    string `json:"proxyJump"`
+	SourcePath   string `json:"sourcePath"`
 }

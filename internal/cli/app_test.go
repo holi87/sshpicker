@@ -15,11 +15,13 @@ func TestAppRunPrintOnlyWritesParsedHosts(t *testing.T) {
 	stdout := &bytes.Buffer{}
 	app := NewApp(
 		stubResolver{path: "/tmp/config"},
-		stubParser{hosts: []model.Host{{Alias: "prod", HostName: "prod.example.com"}}},
+		stubLister{hosts: []model.Host{{Alias: "prod", HostName: "prod.example.com"}}},
 		stubSelector{},
 		&stubLauncher{},
 		stubPrinter{},
 		stdout,
+		&bytes.Buffer{},
+		stubRecents{},
 	)
 
 	err := app.Run(context.Background(), options{printOnly: true})
@@ -39,11 +41,13 @@ func TestAppRunDryRunPrintsSSHCommandWithoutLaunching(t *testing.T) {
 	launcher := &stubLauncher{}
 	app := NewApp(
 		stubResolver{path: "/tmp/config"},
-		stubParser{hosts: []model.Host{{Alias: "prod"}}},
+		stubLister{hosts: []model.Host{{Alias: "prod"}}},
 		stubSelector{selected: &model.Host{Alias: "prod"}, ok: true},
 		launcher,
 		stubPrinter{},
 		stdout,
+		&bytes.Buffer{},
+		stubRecents{},
 	)
 
 	err := app.Run(context.Background(), options{dryRun: true})
@@ -68,12 +72,12 @@ func (s stubResolver) Resolve(string) (string, error) {
 	return s.path, s.err
 }
 
-type stubParser struct {
+type stubLister struct {
 	hosts []model.Host
 	err   error
 }
 
-func (s stubParser) ParseFile(string) ([]model.Host, error) {
+func (s stubLister) List(string) ([]model.Host, error) {
 	return s.hosts, s.err
 }
 
@@ -102,4 +106,12 @@ type stubPrinter struct{}
 func (stubPrinter) PrintHosts(writer io.Writer, hosts []model.Host) error {
 	_, err := writer.Write([]byte(hosts[0].Alias + "\n"))
 	return err
+}
+
+type stubRecents struct {
+	err error
+}
+
+func (s stubRecents) RecordRecent(string) error {
+	return s.err
 }

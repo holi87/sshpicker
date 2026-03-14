@@ -5,7 +5,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  go:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -25,3 +25,12 @@ jobs:
 
       - name: Build
         run: go build ./...
+
+  macos-wrapper:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build macOS wrapper
+        run: swift build --package-path macos/SSHPickApp -c release

@@ -1,0 +1,5 @@
+Include includes/shared.conf
+
+Host app
+    HostName app.example.com
+    User deploy
